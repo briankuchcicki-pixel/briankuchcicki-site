@@ -1,0 +1,59 @@
+---
+import { contactHref } from '../site.js';
+const links = [
+  { href: '/#speaking', label: 'Speaking' },
+  { href: '/#coaching', label: 'Coaching' },
+  { href: '/#workshops', label: 'Workshops' },
+  { href: '/#about', label: 'About' },
+];
+const book = contactHref('Speaking inquiry');
+---
+<header class="header">
+  <div class="wrap header__inner">
+    <a href="/" class="header__logo" aria-label="Brian Kuchcicki, home">
+      <img src="/logos/lockup-horizontal.svg" alt="Brian Kuchcicki" width="252" height="34" />
+    </a>
+    <nav class="header__nav" aria-label="Main">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href={book} class="btn btn--spark btn--small">Book Brian to speak</a>
+    </nav>
+    <details class="header__menu">
+      <summary aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <nav aria-label="Mobile">
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href={book} class="btn btn--spark">Book Brian to speak</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .header { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
+  .header__logo { display: block; line-height: 0; }
+  .header__logo img { height: 34px; width: auto; }
+  .header__nav { display: flex; align-items: center; gap: 28px; font-weight: 600; font-size: 15px; }
+  .header__nav a:not(.btn) { color: var(--midnight); text-decoration: none; }
+  .header__nav a:not(.btn):hover { color: var(--spark-ink); }
+  .header__menu { display: none; position: relative; }
+  .header__menu summary {
+    list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center;
+    border-radius: var(--radius-pill); color: var(--midnight);
+  }
+  .header__menu summary::-webkit-details-marker { display: none; }
+  .header__menu nav {
+    position: absolute; right: 0; top: 52px; width: min(280px, 86vw); background: var(--white);
+    border: 1px solid var(--line); border-radius: var(--radius-md); padding: 12px;
+    display: flex; flex-direction: column; gap: 4px; box-shadow: 0 12px 32px rgba(11, 29, 58, 0.12);
+  }
+  .header__menu nav a:not(.btn) { color: var(--midnight); text-decoration: none; font-weight: 600; padding: 10px 12px; border-radius: 8px; }
+  .header__menu nav a:not(.btn):hover { background: var(--paper); }
+  .header__menu nav .btn { margin-top: 8px; }
+  @media (max-width: 900px) {
+    .header__nav { display: none; }
+    .header__menu { display: block; }
+    .header__logo img { height: 28px; }
+  }
+</style>

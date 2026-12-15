@@ -1,0 +1,26 @@
+---
+import { site } from '../site.js';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <img src="/logos/lockup-horizontal-reverse.svg" alt="Brian Kuchcicki" width="222" height="30" class="footer__logo" />
+    <nav aria-label="Footer" class="footer__nav">
+      <a href="/#speaking">Speaking</a>
+      <a href="/#coaching">Coaching</a>
+      <a href="/#about">About</a>
+      {site.linkedin && <a href={site.linkedin} rel="me noopener" target="_blank">LinkedIn</a>}
+    </nav>
+    <p class="footer__legal">© {year} {site.name}. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--midnight); border-top: 1px solid var(--navy); }
+  .footer__inner { padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .footer__logo { height: 30px; width: auto; }
+  .footer__nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; font-weight: 600; }
+  .footer__nav a { color: var(--paper); text-decoration: none; }
+  .footer__nav a:hover { color: var(--spark); }
+  .footer__legal { width: 100%; font-size: 13px; line-height: 20px; color: var(--ink-muted-inverse); }
+</style>

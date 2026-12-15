@@ -1,0 +1,35 @@
+---
+// A photo in one of the brand frames. Until a photo is added, it shows a branded placeholder.
+// To add a photo: put the file in /public/images and pass its path, e.g. src="/images/portrait.jpg".
+interface Props {
+  src?: string;
+  alt: string;
+  shape?: 'pill' | 'circle' | 'rect';
+  tone?: 'navy' | 'light';
+  class?: string;
+  style?: string;
+}
+const { src, alt, shape = 'rect', tone = 'navy', class: cls = '', style = '' } = Astro.props;
+---
+<div class:list={['photo', `photo--${shape}`, `photo--${tone}`, cls]} style={style}>
+  {src ? (
+    <img src={src} alt={alt} loading="lazy" decoding="async" />
+  ) : (
+    <img
+      class="photo__mark"
+      src={tone === 'navy' ? '/logos/bk-monogram-reverse.svg' : '/logos/bk-monogram.svg'}
+      alt=""
+      aria-hidden="true"
+    />
+  )}
+</div>
+
+<style>
+  .photo { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .photo--navy { background: var(--navy); }
+  .photo--light { background: var(--line); }
+  .photo--pill, .photo--circle { border-radius: var(--radius-pill); }
+  .photo--rect { border-radius: var(--radius-md); }
+  .photo img:not(.photo__mark) { width: 100%; height: 100%; object-fit: cover; }
+  .photo__mark { width: 34%; max-width: 140px; opacity: 0.18; }
+</style>

@@ -1,0 +1,16 @@
+{
+  "name": "briankuchcicki-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.1.0",
+    "@fontsource/sora": "^5.1.0",
+    "astro": "^5.1.0"
+  }
+}

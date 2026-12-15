@@ -1,0 +1,98 @@
+/* Brand tokens: from the Brian Kuchcicki design system (tokens.json). */
+:root {
+  --midnight: #0b1d3a;
+  --navy: #1f3d73;
+  --spark: #ff5b3a;
+  --spark-ink: #c2381b;
+  --on-spark: var(--midnight);
+  --volt: #2f6bff;
+  --paper: #f6f4ef;
+  --white: #ffffff;
+  --ink-muted: #4b5670;
+  --ink-muted-inverse: #a9b3c7;
+  --line: #d9dde5;
+
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-48: 48px;
+  --space-96: 96px;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  --font-display: 'Sora', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--midnight);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 26px;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--font-display); margin: 0; }
+p { margin: 0; }
+img { max-width: 100%; display: block; }
+a { color: var(--spark-ink); text-underline-offset: 3px; }
+a:hover { color: var(--midnight); }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--volt);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 8px; z-index: 10;
+  background: var(--midnight); color: var(--paper); padding: 8px 16px; border-radius: var(--radius-pill);
+}
+.skip-link:focus { left: 8px; }
+
+/* Layout */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+.section { padding: var(--space-96) 0; }
+.section--dark { background: var(--midnight); color: var(--paper); }
+.section--white { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+@media (max-width: 640px) {
+  .wrap { padding: 0 20px; }
+  .section { padding: 64px 0; }
+}
+
+/* Type */
+.eyebrow {
+  font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--spark-ink);
+}
+.section--dark .eyebrow { color: var(--spark); }
+.h2 { font-size: clamp(30px, 3.2vw, 40px); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+.h3 { font-size: 22px; line-height: 30px; font-weight: 600; }
+.lead { font-size: 19px; line-height: 30px; }
+.muted { color: var(--ink-muted); }
+.section--dark .muted { color: var(--ink-muted-inverse); }
+.section-head { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 28px; border-radius: var(--radius-pill);
+  font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .15s ease, background-color .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn--spark { background: var(--spark); color: var(--on-spark); }
+.btn--spark:hover { background: #ff7759; color: var(--on-spark); }
+.btn--ghost-light { border: 2px solid var(--paper); color: var(--paper); }
+.btn--ghost-light:hover { background: var(--paper); color: var(--midnight); }
+.btn--small { min-height: 44px; padding: 0 22px; font-size: 15px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.text-link { font-weight: 700; font-size: 15px; }
+
+/* Brand patterns */
+.dots { background-image: radial-gradient(circle, var(--navy) 3px, transparent 3.5px); background-size: 28px 28px; }
+.dots-light { background-image: radial-gradient(circle, var(--line) 3px, transparent 3.5px); background-size: 28px 28px; }
