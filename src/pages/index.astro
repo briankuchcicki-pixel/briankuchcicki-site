@@ -5,9 +5,9 @@ import { contactHref } from '../site.js';
 
 // Photos: drop files into /public/images and set the paths here.
 const photos = {
-  portrait: '', // e.g. '/images/portrait.jpg'
+  // The hero uses /images/headshot-cutout.webp (background removed); see the hero section below.
   stage: '/images/stage-confetti.jpg',
-  headshot: '', // e.g. '/images/headshot.jpg'
+  headshot: '/images/headshot-outdoors.jpg',
 };
 
 // Add a real client quote here to show the testimonial section.
@@ -57,10 +57,13 @@ const audiences = [
         </div>
         <p class="hero__creds">People + Culture Leader · Builder of AI tools for HR and leadership · Keynote speaker and Emcee</p>
       </div>
-      <div class="hero__art" aria-hidden={photos.portrait ? undefined : 'true'}>
-        <div class="dots hero__dots"></div>
-        <div class="hero__disc"></div>
-        <Photo src={photos.portrait} alt="Brian Kuchcicki" shape="pill" class="hero__photo" />
+      <div class="hero__art">
+        <div class="dots hero__dots" aria-hidden="true"></div>
+        <div class="hero__disc" aria-hidden="true"></div>
+        <picture>
+          <source srcset="/images/headshot-cutout.webp" type="image/webp" />
+          <img class="hero__cutout" src="/images/headshot-cutout.png" alt="Brian Kuchcicki" width="487" height="676" fetchpriority="high" />
+        </picture>
       </div>
     </div>
   </section>
@@ -221,14 +224,15 @@ const audiences = [
   .hero__sub { max-width: 560px; font-size: 20px; line-height: 32px; }
   .hero__copy .btn-row { margin-top: 8px; }
   .hero__creds { font-size: 15px; line-height: 24px; color: var(--ink-muted-inverse); margin-top: 12px; }
-  .hero__art { flex: 1 1 360px; position: relative; width: 400px; max-width: 100%; aspect-ratio: 4 / 5; }
-  .hero__dots { position: absolute; top: 0; right: 0; width: 70%; height: 55%; }
-  .hero__disc { position: absolute; left: -6%; bottom: 4%; width: 62%; aspect-ratio: 1; border-radius: var(--radius-pill); background: var(--spark); }
-  .hero__art :global(.hero__photo) { position: absolute; left: 14%; top: 6%; width: 76%; height: 90%; }
+  /* The cutout sits on the bottom edge of the hero, over a spark disc and the dot grid. */
+  .hero__art { flex: 0 1 440px; position: relative; max-width: 100%; align-self: flex-end; margin: -32px auto -96px; }
+  .hero__dots { position: absolute; top: 0; right: -4%; width: 64%; height: 52%; }
+  .hero__disc { position: absolute; left: 6%; bottom: 14%; width: 88%; aspect-ratio: 1; border-radius: var(--radius-pill); background: var(--spark); }
+  .hero__cutout { position: relative; display: block; width: 100%; height: auto; }
   @media (max-width: 640px) {
     .hero__inner { padding-top: 56px; padding-bottom: 64px; gap: 40px; }
     .hero__sub { font-size: 18px; line-height: 28px; }
-    .hero__art { width: 300px; margin: 0 auto; }
+    .hero__art { flex-basis: 300px; width: 300px; margin: 0 auto -64px; }
   }
 
   /* Idea */
