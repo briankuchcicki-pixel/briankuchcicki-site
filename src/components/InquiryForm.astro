@@ -1,0 +1,189 @@
+---
+// Coaching discovery form or event inquiry form (speaking, hosting, workshops share one event workflow).
+interface Props { kind: 'coaching' | 'event'; service?: 'speaking' | 'hosting' | 'workshop'; id?: string; heading?: string; }
+const { kind, service = 'speaking', id = kind, heading } = Astro.props;
+const uid = `${id}-form`;
+---
+<form class="inquiry" id={id} action="/api/inquiry" method="post" data-inquiry novalidate aria-labelledby={`${uid}-title`}>
+  <div class="inquiry__head">
+    <h3 class="h3" id={`${uid}-title`}>{heading ?? (kind === 'coaching' ? 'Request a discovery conversation' : 'Tell me about your event')}</h3>
+    <p class="hint">Fields marked * are required.</p>
+  </div>
+  <input type="hidden" name="form_type" value={kind} />
+  <input type="hidden" name="started_at" value="" data-started />
+  <div class="inquiry__hp" aria-hidden="true">
+    <label for={`${uid}-website`}>Website</label>
+    <input id={`${uid}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="inquiry__grid">
+    <div class="field">
+      <label for={`${uid}-name`}>Name *</label>
+      <input id={`${uid}-name`} name="name" type="text" autocomplete="name" required maxlength="120" />
+    </div>
+    <div class="field">
+      <label for={`${uid}-email`}>{kind === 'event' ? 'Work email *' : 'Email *'}</label>
+      <input id={`${uid}-email`} name="email" type="email" autocomplete="email" required maxlength="200" />
+    </div>
+
+    {kind === 'coaching' ? (
+      <>
+        <div class="field">
+          <label for={`${uid}-role`}>Role or title *</label>
+          <input id={`${uid}-role`} name="role" type="text" autocomplete="organization-title" required maxlength="160" />
+        </div>
+        <div class="field">
+          <label for={`${uid}-org`}>Organization (optional)</label>
+          <input id={`${uid}-org`} name="organization" type="text" autocomplete="organization" maxlength="160" />
+        </div>
+        <div class="field field--full">
+          <label for={`${uid}-goals`}>What would you like to work on? *</label>
+          <textarea id={`${uid}-goals`} name="goals" rows="5" required maxlength="3000" aria-describedby={`${uid}-goals-hint`}></textarea>
+          <p class="hint" id={`${uid}-goals-hint`}>A few sentences is plenty. Please don’t include confidential details about your employer or colleagues.</p>
+        </div>
+        <div class="field">
+          <label for={`${uid}-contact`}>Preferred contact method</label>
+          <select id={`${uid}-contact`} name="contact_method">
+            <option>Email</option>
+            <option>Phone</option>
+            <option>Video call</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for={`${uid}-phone`}>Phone (optional)</label>
+          <input id={`${uid}-phone`} name="phone" type="tel" autocomplete="tel" maxlength="40" />
+        </div>
+      </>
+    ) : (
+      <>
+        <div class="field">
+          <label for={`${uid}-org`}>Organization *</label>
+          <input id={`${uid}-org`} name="organization" type="text" autocomplete="organization" required maxlength="160" />
+        </div>
+        <div class="field">
+          <label for={`${uid}-service`}>What are you looking for? *</label>
+          <select id={`${uid}-service`} name="service" required>
+            <option value="speaking" selected={service === 'speaking'}>Keynote or speaking</option>
+            <option value="hosting" selected={service === 'hosting'}>Event hosting / emcee</option>
+            <option value="workshop" selected={service === 'workshop'}>Workshop</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for={`${uid}-etype`}>Event type *</label>
+          <input id={`${uid}-etype`} name="event_type" type="text" required maxlength="160" placeholder="e.g. leadership summit, awards gala" />
+        </div>
+        <div class="field">
+          <label for={`${uid}-date`}>Date or date range *</label>
+          <input id={`${uid}-date`} name="event_date" type="text" required maxlength="120" />
+        </div>
+        <div class="field">
+          <label for={`${uid}-city`}>City, or virtual *</label>
+          <input id={`${uid}-city`} name="location" type="text" required maxlength="120" />
+        </div>
+        <div class="field">
+          <label for={`${uid}-size`}>Audience size</label>
+          <select id={`${uid}-size`} name="audience_size">
+            <option value="">Select</option>
+            <option>Under 50</option>
+            <option>50–150</option>
+            <option>150–500</option>
+            <option>500+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for={`${uid}-topic`}>Topic or keynote of interest</label>
+          <input id={`${uid}-topic`} name="topic" type="text" maxlength="200" />
+        </div>
+        <div class="field">
+          <label for={`${uid}-budget`}>Budget range (optional)</label>
+          <select id={`${uid}-budget`} name="budget">
+            <option value="">Prefer to discuss</option>
+            <option>Under $2,500</option>
+            <option>$2,500–$5,000</option>
+            <option>$5,000–$10,000</option>
+            <option>$10,000+</option>
+          </select>
+        </div>
+        <div class="field field--full">
+          <label for={`${uid}-notes`}>Anything else I should know?</label>
+          <textarea id={`${uid}-notes`} name="notes" rows="4" maxlength="3000"></textarea>
+        </div>
+      </>
+    )}
+  </div>
+
+  <p class="hint">I’ll use these details only to respond to your inquiry. See the <a href="/privacy">privacy notice</a>.</p>
+  <div class="inquiry__actions">
+    <button type="submit" class="btn btn--navy">{kind === 'coaching' ? 'Send coaching inquiry' : 'Send event inquiry'}</button>
+    <p class="inquiry__status" role="status" aria-live="polite" data-status></p>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-inquiry]').forEach((form) => {
+    const started = form.querySelector<HTMLInputElement>('[data-started]');
+    if (started) started.value = String(Date.now());
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.className = 'inquiry__status';
+      // Client-side check, mirrored on the server.
+      const invalid = Array.from(form.querySelectorAll<HTMLInputElement>('[required]')).filter((el) => !el.checkValidity());
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+      if (invalid.length) {
+        invalid.forEach((el) => el.setAttribute('aria-invalid', 'true'));
+        status.textContent = 'Please complete the highlighted fields.';
+        status.classList.add('is-error');
+        invalid[0].focus();
+        return;
+      }
+      button.disabled = true;
+      const label = button.textContent;
+      button.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+        form.reset();
+        if (started) started.value = String(Date.now());
+        status.textContent = 'Thank you. Your inquiry has been sent, and Brian will be in touch.';
+        status.classList.add('is-success');
+      } catch (err) {
+        status.textContent = (err as Error).message + ' You can also reach Brian on LinkedIn.';
+        status.classList.add('is-error');
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  });
+</script>
+
+<style>
+  .inquiry { display: flex; flex-direction: column; gap: 24px; padding: clamp(24px, 4vw, 40px); border: 1px solid var(--line); border-radius: var(--radius-md); }
+  .inquiry__head { display: flex; flex-direction: column; gap: 6px; }
+  .inquiry__head p { font-size: 15px; }
+  .inquiry__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px 20px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field--full { grid-column: 1 / -1; }
+  .field label { font-size: 15px; font-weight: 700; color: var(--navy); }
+  .field input, .field select, .field textarea {
+    font: inherit; font-size: 16px; color: var(--navy); background: var(--white); border: 1.5px solid #8b949b; border-radius: var(--radius-sm);
+    padding: 12px 14px; min-height: 48px; width: 100%;
+  }
+  .field textarea { resize: vertical; }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; border-color: var(--navy); }
+  .field [aria-invalid='true'] { border-color: #a3261b; }
+  .hint { font-size: 14px; line-height: 1.5; color: var(--ink-muted); }
+  .inquiry__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .inquiry__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .inquiry__status { font-size: 15px; font-weight: 600; }
+  .inquiry__status.is-success { color: #1d6b3a; }
+  .inquiry__status.is-error { color: #a3261b; }
+  .inquiry { position: relative; background: var(--white); color: var(--navy); }
+  .inquiry :focus-visible { outline-color: var(--navy); }
+  :global(.dark) .inquiry .h3 { color: var(--navy); }
+  :global(.dark) .inquiry a { color: var(--champagne-ink); }
+</style>

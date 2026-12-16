@@ -1,0 +1,29 @@
+---
+// Inner-page hero: dark (speaking, hosting) or light (coaching, workshops, about).
+interface Props { eyebrow: string; title: string; tone?: 'dark' | 'light'; image?: string; imageAlt?: string; imagePos?: string; }
+const { eyebrow, title, tone = 'light', image, imageAlt = '', imagePos = 'center' } = Astro.props;
+---
+<section class:list={['page-hero', tone === 'dark' ? 'dark' : '', image ? 'page-hero--image' : '']}>
+  <div class="wrap page-hero__inner">
+    <div class="page-hero__copy">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1 class="h1">{title}</h1>
+      <slot />
+    </div>
+    {image && (
+      <div class="page-hero__media photo">
+        <img src={image} alt={imageAlt} width="1600" height="1066" style={`object-position: ${imagePos}`} fetchpriority="high" />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .page-hero { padding: 96px 0 88px; border-bottom: 1px solid var(--line); }
+  .page-hero.dark { border-bottom-color: var(--line-dark); }
+  .page-hero__inner { display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center; }
+  .page-hero__copy { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .page-hero__copy > :global(p:not(.eyebrow)) { max-width: var(--measure); font-size: clamp(18px, 1.5vw, 20px); line-height: 1.65; }
+  .page-hero__media { flex: 1 1 420px; min-width: 0; aspect-ratio: 4 / 3; }
+  @media (max-width: 640px) { .page-hero { padding: 64px 0 56px; } }
+</style>

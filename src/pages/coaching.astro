@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { discoveryHref, site } from '../site.js';
+
+const primary = [
+  { who: 'First-time CEOs', focus: 'Executive team effectiveness, board relationships, decision-making and leadership philosophy.' },
+  { who: 'C-suite executives', focus: 'Strategic thinking, organizational performance, influence and executive effectiveness.' },
+  { who: 'HR and People leaders', focus: 'CEO partnerships, People strategy, organizational design and business acumen.' },
+];
+const secondary = [
+  { who: 'Aspiring executives', focus: 'Executive presence, career progression and readiness for senior leadership.' },
+  { who: 'New managers', focus: 'Feedback, delegation, accountability and difficult conversations.' },
+  { who: 'Mid-career professionals', focus: 'Career direction, confidence and preparation for greater responsibility.' },
+];
+const approach = [
+  { step: 'Understand', text: 'We establish your goals, current challenges, leadership context and what success will look like.' },
+  { step: 'Challenge', text: 'We question assumptions, surface blind spots and work through real decisions and conversations.' },
+  { step: 'Practice', text: 'You apply what we discuss to actual leadership situations and leave with practical next steps.' },
+  { step: 'Measure', text: 'We review progress against your goals, behaviors and development priorities.' },
+];
+const journey = [
+  { step: 'Discovery', text: 'A complimentary 30-minute call to confirm fit, objectives, availability and confidentiality.' },
+  { step: 'Agreement', text: 'A written scope covering duration, fee, boundaries, cancellation and privacy. If your employer is sponsoring, we agree what may be shared with them.' },
+  { step: 'Kickoff', text: 'We agree goals and indicators, and confirm cadence, logistics and expectations.' },
+  { step: 'Ongoing', text: 'Coaching sessions, practical reflection and accountability.' },
+  { step: 'Review', text: 'Midpoint and final reviews. We discuss continuing only if it’s right for both of us.' },
+];
+const faq = [
+  { q: 'Do I need to be a CEO?', a: 'No. I work with leaders at different stages, particularly those stepping into greater responsibility. We’ll use the discovery call to decide whether the partnership fits your needs.' },
+  { q: 'Is this confidential?', a: 'We’ll agree confidentiality, its limits and any sponsor reporting in writing before the engagement begins.' },
+  { q: 'Is this coaching, mentoring or advice?', a: 'Mostly coaching: helping you think clearly and decide for yourself. With your agreement, it can include mentoring or practical advice drawn from my own executive experience.' },
+];
+---
+<Base
+  title="Executive Leadership Coaching | Brian Kuchcicki"
+  description="Confidential executive coaching from a practicing senior People executive, for first-time CEOs, C-suite leaders and People leaders facing harder decisions."
+>
+  <PageHero eyebrow="Executive coaching" title="Leadership doesn’t get easier as you move up. It gets more consequential.">
+    <p>The decisions are harder. The expectations are higher. And the number of people you can speak openly with gets smaller. As a practicing senior executive, I understand what it means to carry that responsibility. My coaching provides a confidential space to work through difficult decisions, challenge your thinking and become more effective in the role you hold today or the one you’re working toward.</p>
+    <div class="btn-row"><a href={discoveryHref} class="btn btn--navy">Schedule a complimentary 30-minute discovery call</a></div>
+  </PageHero>
+
+  <section class="section white">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">What to expect</p>
+        <h2 class="h2">Real challenges, not hypothetical exercises.</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">Expect candid conversations, practical advice when it is useful, reflection and accountability. We’ll work on the real challenges you’re facing, not hypothetical leadership exercises.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack-lg">
+      <div class="section-head">
+        <p class="eyebrow">Who I work with</p>
+        <h2 class="h2">Leaders carrying more responsibility than they used to.</h2>
+      </div>
+      <div class="grid-3">
+        {primary.map((p) => (
+          <div class="card"><h3 class="h3">{p.who}</h3><p class="muted">{p.focus}</p></div>
+        ))}
+      </div>
+      <div>
+        <h3 class="h4">I also work with</h3>
+        <ul class="secondary">
+          {secondary.map((s) => <li><strong>{s.who}.</strong> <span class="muted">{s.focus}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section slate">
+    <div class="wrap stack-lg">
+      <div class="section-head">
+        <p class="eyebrow">How I work</p>
+        <h2 class="h2">Understand. Challenge. Practice. Measure.</h2>
+        <p class="muted">This is how I typically approach a coaching partnership. Every engagement is shaped around you.</p>
+      </div>
+      <ol class="steps">
+        {approach.map((a, i) => (
+          <li><span class="steps__num">0{i + 1}</span><h3 class="h4">{a.step}</h3><p class="muted">{a.text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">The coaching journey</p>
+        <h2 class="h2">What happens after you reach out.</h2>
+      </div>
+      <ol class="journey">
+        {journey.map((j) => (<li><h3 class="h4">{j.step}</h3><p class="muted">{j.text}</p></li>))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap wrap--narrow stack-lg">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2 class="h2">Frequently asked</h2>
+      </div>
+      <div class="faq">
+        {faq.map((f) => (
+          <details><summary class="h4">{f.q}</summary><p class="muted">{f.a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="discovery">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">Start with a conversation</p>
+        <h2 class="h2">Ready to grow as a leader?</h2>
+        <p class="lead">Let’s have a confidential conversation about where you are and what you want to accomplish.</p>
+        {site.calendly && <div><a href={site.calendly} class="btn btn--navy">Book a discovery call</a></div>}
+      </div>
+      <InquiryForm kind="coaching" id="coaching" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .secondary { list-style: none; padding: 0; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 32px; }
+  .steps li { display: flex; flex-direction: column; gap: 8px; border-top: 1.5px solid var(--champagne); padding-top: 20px; }
+  .steps__num { font-family: var(--font-serif); font-size: 30px; color: var(--champagne); }
+  .journey { list-style: none; padding: 0; counter-reset: j; display: flex; flex-direction: column; }
+  .journey li { counter-increment: j; position: relative; padding: 0 0 28px 52px; display: flex; flex-direction: column; gap: 4px; }
+  .journey li::before { content: counter(j); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--navy);
+    display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+  .journey li:not(:last-child)::after { content: ''; position: absolute; left: 17px; top: 38px; bottom: 4px; width: 1.5px; background: var(--line); }
+  .faq { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; font-family: var(--font-serif); font-size: 26px; line-height: 1; color: var(--champagne-ink); }
+  .faq details[open] summary::after { content: '–'; }
+  .faq details p { margin-top: 12px; max-width: var(--measure); }
+</style>

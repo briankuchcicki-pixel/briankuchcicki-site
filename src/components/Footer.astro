@@ -1,26 +1,30 @@
 ---
-import { site } from '../site.js';
+import { site, nav } from '../site.js';
 const year = new Date().getFullYear();
 ---
-<footer class="footer">
+<footer class="footer dark">
   <div class="wrap footer__inner">
-    <img src="/logos/lockup-horizontal-reverse.svg" alt="Brian Kuchcicki" width="222" height="30" class="footer__logo" />
+    <div class="footer__brand">
+      <img src="/logos/lockup-horizontal-reverse.svg" alt="Brian Kuchcicki" width="230" height="31" />
+      <p class="muted">{site.brand}. {site.signature}</p>
+    </div>
     <nav aria-label="Footer" class="footer__nav">
-      <a href="/#speaking">Speaking</a>
-      <a href="/#coaching">Coaching</a>
-      <a href="/#about">About</a>
+      {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href="/contact">Contact</a>
       {site.linkedin && <a href={site.linkedin} rel="me noopener" target="_blank">LinkedIn</a>}
     </nav>
-    <p class="footer__legal">© {year} {site.name}. All rights reserved.</p>
+    <p class="footer__legal muted">© {year} {site.name}. <a href="/privacy">Privacy</a></p>
   </div>
 </footer>
 
 <style>
-  .footer { background: var(--midnight); border-top: 1px solid var(--navy); }
-  .footer__inner { padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-  .footer__logo { height: 30px; width: auto; }
-  .footer__nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; font-weight: 600; }
-  .footer__nav a { color: var(--paper); text-decoration: none; }
-  .footer__nav a:hover { color: var(--spark); }
-  .footer__legal { width: 100%; font-size: 13px; line-height: 20px; color: var(--ink-muted-inverse); }
+  .footer { border-top: 1px solid var(--line-dark); }
+  .footer__inner { padding-top: 56px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
+  .footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .footer__brand img { height: 31px; width: auto; }
+  .footer__brand p { font-size: 15px; }
+  .footer__nav { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 15px; font-weight: 600; align-content: flex-start; }
+  .footer__nav a { color: var(--ivory) !important; text-decoration: none; }
+  .footer__nav a:hover { color: var(--champagne) !important; }
+  .footer__legal { width: 100%; font-size: 14px; border-top: 1px solid var(--line-dark); padding-top: 24px; }
 </style>

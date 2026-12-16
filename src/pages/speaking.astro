@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import StageGallery from '../components/StageGallery.astro';
+
+const keynotes = [
+  {
+    title: 'Be the Human in the Room',
+    sub: 'Leading with judgment, courage and humanity in the age of AI.',
+    body: 'As technology takes on more of our work, the human responsibilities of leadership become even more important. This talk challenges leaders to rethink how they show up, build trust and make decisions when the world around them is changing faster than ever.',
+    takeaways: ['Recognize the human capabilities technology cannot replace', 'Use AI to support judgment, not replace it', 'Build trust through everyday leadership behaviors'],
+    ideal: 'Executive conferences, leadership summits and corporate events.',
+    signature: true,
+  },
+  {
+    title: 'The Courage to Lead',
+    sub: 'The conversations, decisions and responsibilities that define great leaders.',
+    body: 'Leadership requires making decisions that won’t please everyone, giving feedback people need to hear and taking responsibility when things go wrong. This talk explores what carrying the responsibility of leadership actually means.',
+    takeaways: ['Approach difficult conversations with confidence', 'Confront accountability issues', 'Communicate hard decisions with care'],
+    ideal: 'Executives, managers and emerging leaders.',
+  },
+  {
+    title: 'Culture Is What You Tolerate',
+    sub: 'Building high-performing companies through everyday leadership.',
+    body: 'Culture is shaped by what leaders reward, what they ignore and what they are willing to confront. Drawing on practical executive experience, this keynote examines how organizations create the conditions for people to perform at their best.',
+    takeaways: ['Identify gaps between values and behaviors', 'Connect culture to performance', 'Build accountability without sacrificing trust'],
+    ideal: 'CEOs, HR conferences and leadership retreats.',
+  },
+  {
+    title: 'Technology Moves Fast. People Move Companies.',
+    sub: 'Turning AI and innovation into real business performance.',
+    body: 'Adopting technology is rarely just a technology problem. It is a leadership and organizational change challenge. This talk explores what happens when leaders give people the confidence, skills and permission to work differently.',
+    takeaways: ['Identify barriers to AI adoption', 'Find useful workflow opportunities', 'Lead innovation with people at the center'],
+    ideal: 'Technology, business and HR audiences.',
+  },
+];
+---
+<Base
+  title="Leadership Keynote Speaker | Brian Kuchcicki"
+  description="Candid, energetic leadership keynotes on human leadership, courage, culture and AI adoption from a practicing senior People executive and experienced emcee."
+>
+  <PageHero tone="dark" eyebrow="Keynote speaking" title="Real conversations. Real energy. Leadership that sticks." image="/images/stage-confetti.jpg" imageAlt="Brian walking the aisle with a microphone as confetti falls over a cheering audience" imagePos="30% 40%">
+    <p>I’ve spent my career working with leaders, building teams and helping organizations change. On stage, I bring those experiences to life with candid stories, humor and practical lessons audiences can actually use. My goal is to challenge how people think about leadership and give them something worth taking back to work.</p>
+    <div class="btn-row"><a href="#event" class="btn btn--champagne">Inquire about speaking</a></div>
+  </PageHero>
+
+  <section class="section--tight white cred-strip">
+    <div class="wrap cred-strip__inner">
+      <p><strong>SVP of People + Culture</strong> <span class="muted">at Visiting Media</span></p>
+      <p><strong>Emcee since 2014</strong> <span class="muted">for the Hotel Association of New York City</span></p>
+      <p><strong>Workshops and talks</strong> <span class="muted">for Hyatt and Hilton teams</span></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack-lg">
+      <div class="section-head">
+        <p class="eyebrow">Keynotes</p>
+        <h2 class="h2">Four talks. One idea: be the human in the room.</h2>
+      </div>
+      <div class="keynotes">
+        {keynotes.map((k) => (
+          <article class:list={['card', 'keynote', { 'keynote--signature': k.signature }]}>
+            {k.signature && <p class="eyebrow">Signature keynote</p>}
+            <h3 class="h3">{k.title}</h3>
+            <p class="keynote__sub">{k.sub}</p>
+            <p class="muted">{k.body}</p>
+            <div>
+              <h4 class="keynote__label">Audience takeaways</h4>
+              <ul class="list-check">{k.takeaways.map((t) => <li>{t}</li>)}</ul>
+            </div>
+            <p class="keynote__ideal"><strong>Ideal for:</strong> {k.ideal}</p>
+          </article>
+        ))}
+      </div>
+      <p class="muted">Looking for something different? Talks can be tailored to your audience and theme. Format and length are agreed for each event.</p>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap stack-lg">
+      <div class="section-head">
+        <p class="eyebrow">On stage</p>
+        <h2 class="h2">Keynotes, galas and awards nights.</h2>
+      </div>
+      <StageGallery />
+    </div>
+  </section>
+
+  <section class="section" id="inquire">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">Inquire about speaking</p>
+        <h2 class="h2">Planning your next event?</h2>
+        <p class="lead">Tell me about your audience and what you want them to take away. Every engagement is quoted individually and confirmed in a written agreement.</p>
+      </div>
+      <InquiryForm kind="event" service="speaking" id="event" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cred-strip { border-bottom: 1px solid var(--line); }
+  .cred-strip__inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px 40px; font-size: 16px; }
+  .keynotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 24px; }
+  .keynote { gap: 16px; padding: 36px; }
+  .keynote--signature { background: var(--navy); color: var(--ivory); border-color: var(--navy); }
+  .keynote--signature .eyebrow { color: var(--champagne); }
+  .keynote--signature .muted { color: var(--ink-muted-inverse); }
+  .keynote__sub { font-family: var(--font-serif); font-style: italic; font-size: 19px; line-height: 1.45; }
+  .keynote__label { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin-bottom: 10px; }
+  .keynote__ideal { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; }
+  .keynote--signature .keynote__ideal { border-top-color: var(--line-dark); }
+</style>

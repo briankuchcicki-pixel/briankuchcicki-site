@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import FinalCta from '../components/FinalCta.astro';
+
+// The fourth dimension, "The Human", is added only when Brian chooses which personal story to share.
+const dimensions = [
+  { title: 'The Executive', text: 'I’m SVP of People + Culture at Visiting Media, a hospitality technology company, where I partner with the CEO and leadership team on the decisions that shape how people work, grow and lead.' },
+  { title: 'The Innovator', text: 'I build practical AI tools for my own People team and leadership work. That hands-on experience shapes how I talk about technology: as something that should strengthen judgment, not replace it.' },
+  { title: 'The Performer', text: 'I’ve been emceeing for the Hotel Association of New York City since 2014, with roots in hospitality and theater. The stage taught me presence, timing and how to read a room.' },
+];
+---
+<Base
+  title="About Brian Kuchcicki | People Executive & Speaker"
+  description="Brian Kuchcicki is a senior People and Culture executive at Visiting Media, a leadership advisor, keynote speaker and emcee who helps leaders make better decisions."
+>
+  <section class="about-hero">
+    <div class="wrap split about-hero__inner">
+      <div class="stack">
+        <p class="eyebrow">About Brian</p>
+        <h1 class="h1">Care and accountability, in the same leader.</h1>
+        <p class="lead">I’m Brian Kuchcicki, a senior People and Culture executive, leadership advisor and speaker. I’ve spent my career helping leaders make difficult decisions, build teams and lead through change. My perspective comes from the boardroom, the workplace and the stage. I believe technology can make us better at our work, but leadership still requires judgment, courage and an understanding of people.</p>
+        <div class="btn-row"><a href="/contact" class="btn btn--navy">Work with Brian</a></div>
+      </div>
+      <div class="about-hero__photo photo">
+        <img src="/images/headshot-outdoors.jpg" alt="Brian Kuchcicki outdoors in a navy blazer" width="640" height="640" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap stack-lg">
+      <div class="section-head">
+        <p class="eyebrow">Where my perspective comes from</p>
+        <h2 class="h2">The boardroom, the workplace and the stage.</h2>
+      </div>
+      <div class="grid-3">
+        {dimensions.map((d) => (<div class="card"><h3 class="h3">{d.title}</h3><p class="muted">{d.text}</p></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section slate">
+    <div class="wrap wrap--narrow stack">
+      <p class="eyebrow">What I believe</p>
+      <p class="h2 belief">I believe good leadership requires both care and accountability. My work is about helping leaders think more clearly, have the conversations they need to have and build teams where people can do their best work.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="photo stage-photo">
+        <img src="/images/podium-red-curtain.jpg" alt="Brian speaking at a podium in front of a red curtain" width="1600" height="1066" loading="lazy" />
+      </div>
+      <div class="stack">
+        <p class="eyebrow">Work with me</p>
+        <h2 class="h2">Coaching, keynotes, hosting and workshops.</h2>
+        <ul class="list-check">
+          <li><a href="/coaching">Executive coaching</a> for leaders facing bigger decisions</li>
+          <li><a href="/speaking">Keynotes</a> on human leadership, culture and AI</li>
+          <li><a href="/event-hosting">Event hosting</a> for awards, galas and summits</li>
+          <li><a href="/workshops">Workshops</a> for leadership teams</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>
+
+<style>
+  .about-hero { padding: 96px 0; border-bottom: 1px solid var(--line); }
+  .about-hero__inner { align-items: center; }
+  .about-hero__photo { aspect-ratio: 1; max-width: 480px; flex: 0 1 440px; margin: 0 auto; }
+  .belief { font-size: clamp(26px, 2.8vw, 36px); line-height: 1.35; }
+  .stage-photo { aspect-ratio: 3 / 2; }
+  @media (max-width: 640px) { .about-hero { padding: 64px 0; } }
+</style>

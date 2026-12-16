@@ -1,0 +1,35 @@
+---
+// Brian's event photography. Captions only where the event is confirmed.
+interface Props { limit?: number; }
+const { limit = 6 } = Astro.props;
+const photos = [
+  { src: '/images/stage-crowd-mic.jpg', alt: 'Brian speaking into a microphone in front of a cheering audience', pos: '50% 30%' },
+  { src: '/images/awards-stage.jpg', alt: 'Brian hosting an awards show on stage in front of a Big Apple Stars Awards screen', pos: '50% 45%', caption: 'Emceeing for HANYC' },
+  { src: '/images/podium-red-curtain.jpg', alt: 'Brian speaking at a podium in front of a red curtain', pos: '40% 35%' },
+  { src: '/images/emcee-spotlight.jpg', alt: 'Brian emceeing on a dark stage with a microphone', pos: '45% 40%' },
+  { src: '/images/podium-smile.jpg', alt: 'Brian smiling at a podium', pos: '50% 35%' },
+  { src: '/images/podium-profile.jpg', alt: 'Brian speaking at a podium, seen in profile', pos: '60% 30%' },
+].slice(0, limit);
+---
+<div class="gallery">
+  {photos.map((p, i) => (
+    <figure class:list={['gallery__item', { 'gallery__item--feature': i === 0 }]}>
+      <div class="photo gallery__photo">
+        <img src={p.src} alt={p.alt} loading="lazy" decoding="async" width="1600" height="1066" style={`object-position: ${p.pos}`} />
+      </div>
+      {p.caption && <figcaption class="muted">{p.caption}</figcaption>}
+    </figure>
+  ))}
+</div>
+
+<style>
+  .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 230px; gap: 16px; }
+  .gallery__item { display: flex; flex-direction: column; min-height: 0; }
+  .gallery__photo { flex: 1; min-height: 0; }
+  .gallery__item--feature { grid-column: span 2; grid-row: span 2; }
+  .gallery figcaption { margin-top: 8px; }
+  @media (max-width: 760px) {
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 170px; gap: 10px; }
+    .gallery__item--feature, .gallery__item:last-child:nth-child(even) { grid-column: span 2; }
+  }
+</style>

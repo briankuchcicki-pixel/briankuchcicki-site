@@ -1,65 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
-import Photo from '../components/Photo.astro';
-import { contactHref } from '../site.js';
+import StageGallery from '../components/StageGallery.astro';
+import FinalCta from '../components/FinalCta.astro';
 
-// Photos: drop files into /public/images and set the paths here.
-const photos = {
-  // The hero uses /images/headshot-cutout.webp (background removed); see the hero section below.
-  stage: '/images/stage-confetti.jpg',
-  headshot: '/images/headshot-outdoors.jpg',
-};
-
-// Add a real client quote here to show the testimonial section.
-const testimonial: { quote: string; name: string; title: string } | null = null;
-
-const offers = [
-  { id: 'speaking-offer', mark: 'disc spark', title: 'Keynotes & Talks', body: 'High-energy talks for conferences, offsites and all-hands on leading people in the age of AI.', link: '#talks', cta: 'See talk topics' },
-  { id: 'coaching', mark: 'disc midnight', title: '1:1 Coaching', body: 'For executives, HR leaders and mid-career pros ready for their next level, and the AI skills to get there.', link: contactHref('Coaching inquiry'), cta: 'Start coaching' },
-  { id: 'workshops', mark: 'square navy', title: 'Workshops & Team Sessions', body: 'Hands-on sessions that get leadership teams using AI together and talking honestly about how they work.', link: contactHref('Workshop inquiry'), cta: 'Plan a workshop' },
-  { id: 'hosting', mark: 'disc volt', title: 'Emcee & Event Hosting', body: 'A polished, quick-witted host who keeps galas, awards nights and summits moving.', link: contactHref('Event hosting inquiry'), cta: 'Check availability' },
-];
-
-const talks = [
-  { title: 'Be the Human in the Room', body: 'Why the leaders who win with AI are the ones who get more human, not less.' },
-  { title: 'People Ops, Rewired', body: 'What AI really changes for HR teams, and what it never will.' },
-  { title: 'Faster Together', body: 'Building teams that learn new tools quickly because they trust each other.' },
-];
-
-// "On stage" gallery. The first photo is shown large. `pos` sets which part of the photo stays in frame.
-const gallery = [
-  { src: '/images/stage-crowd-mic.jpg', alt: 'Brian speaking into a microphone in front of a cheering audience', pos: '50% 30%' },
-  { src: '/images/podium-red-curtain.jpg', alt: 'Brian speaking at a podium in front of a red curtain', pos: '40% 35%' },
-  { src: '/images/emcee-spotlight.jpg', alt: 'Brian emceeing on a dark stage with a microphone', pos: '45% 40%' },
-  { src: '/images/podium-smile.jpg', alt: 'Brian smiling at a podium', pos: '50% 35%' },
-  { src: '/images/awards-stage.jpg', alt: 'Brian hosting an awards show on stage', pos: '50% 45%' },
-  { src: '/images/podium-profile.jpg', alt: 'Brian speaking at a podium, seen in profile', pos: '60% 30%' },
-];
-
-const audiences = [
-  { title: 'Executives & Senior Leaders', body: 'Lead through change with clarity, and use AI to multiply your impact.' },
-  { title: 'HR & People Leaders', body: 'Coaching from someone who does the job every day, AI tools included.' },
-  { title: 'Event Planners & Conferences', body: 'A speaker and host who reads the room and keeps it energized.' },
-  { title: 'Mid-Career Professionals', body: 'Get unstuck, build confidence and plan your next move.' },
+const credibility = [
+  { label: 'Practicing senior executive', text: 'SVP of People + Culture at Visiting Media, partnering with the CEO and leadership team.' },
+  { label: 'Experienced event host', text: 'Emcee for the Hotel Association of New York City (HANYC) since 2014.' },
+  { label: 'Leadership practitioner', text: 'Workshops and talks for teams at Hyatt and Hilton.' },
 ];
 ---
-<Base>
-  <!-- Hero -->
-  <section class="hero section--dark">
+<Base
+  title="Brian Kuchcicki | Executive Coach & Keynote Speaker"
+  description="Executive coaching, leadership keynotes and event hosting from a practicing senior People executive. Be the human in the room."
+>
+  <!-- 1. Hero -->
+  <section class="hero dark">
     <div class="wrap hero__inner">
       <div class="hero__copy">
-        <p class="eyebrow">Keynotes · Coaching · Workshops</p>
-        <h1 class="hero__title">Be the human in the room.</h1>
-        <p class="hero__sub">I help leaders go faster with AI without losing the human part of leading. Technology moves fast but people move companies.</p>
+        <p class="eyebrow">Brian Kuchcicki <span aria-hidden="true">/</span> Executive Coach · Senior People Executive · Keynote Speaker</p>
+        <h1 class="display">Be the human in the room.</h1>
+        <p class="lead">I help executives become better leaders, build stronger teams and make better decisions in a world that never stops changing.</p>
+        <p class="hero__support">Real executive experience. Candid conversations. Practical leadership.</p>
         <div class="btn-row">
-          <a href={contactHref('Speaking inquiry')} class="btn btn--spark">Book Brian to speak</a>
-          <a href="#coaching" class="btn btn--ghost-light">Start coaching</a>
+          <a href="/coaching" class="btn btn--champagne">Explore Executive Coaching</a>
+          <a href="/speaking" class="btn btn--ghost-light">Book Brian to Speak</a>
         </div>
-        <p class="hero__creds">People + Culture Leader · Builder of AI tools for HR and leadership · Keynote speaker and Emcee</p>
       </div>
       <div class="hero__art">
-        <div class="dots hero__dots" aria-hidden="true"></div>
-        <div class="hero__disc" aria-hidden="true"></div>
+        <div class="hero__arch" aria-hidden="true"></div>
+        <div class="hero__line" aria-hidden="true"></div>
         <picture>
           <source srcset="/images/headshot-cutout.webp" type="image/webp" />
           <img class="hero__cutout" src="/images/headshot-cutout.png" alt="Brian Kuchcicki" width="487" height="676" fetchpriority="high" />
@@ -68,247 +37,122 @@ const audiences = [
     </div>
   </section>
 
-  <!-- Big idea -->
+  <!-- 2. Credibility -->
+  <section class="cred white" aria-label="Experience">
+    <div class="wrap cred__grid">
+      {credibility.map((c) => (
+        <div class="cred__item">
+          <p class="eyebrow">{c.label}</p>
+          <p>{c.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. Ways to work with me -->
   <section class="section">
-    <div class="wrap idea">
-      <div class="idea__head">
-        <p class="eyebrow">The big idea</p>
-        <h2 class="idea__title">Technology moves fast. People move companies.</h2>
-      </div>
-      <div class="idea__body">
-        <p class="lead">Every company is racing to adopt AI. The ones that win won't just have the best tools. They'll have leaders who know how to use them and who still show up as the human their teams need.</p>
-        <p class="muted">That's the work I do: helping leaders build real AI skills, fast, while getting better at the human side of leading. Clear thinking, honest conversations and teams that trust each other enough to move.</p>
-        <div class="idea__cards">
-          <div class="card">
-            <p class="eyebrow">The human side</p>
-            <p>Presence, trust, judgment and the courage to have the hard conversation.</p>
-          </div>
-          <div class="card">
-            <p class="eyebrow" style="color: var(--volt)">The AI side</p>
-            <p>Practical, hands-on skills to work faster with AI, not fear it.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Offers -->
-  <section id="speaking" class="section section--white">
-    <div class="wrap stack-48">
+    <div class="wrap stack-lg">
       <div class="section-head">
-        <p class="eyebrow">How I can help</p>
-        <h2 class="h2">Four ways to work together</h2>
+        <p class="eyebrow">Ways to work with me</p>
+        <h2 class="h2">Coaching for leaders. Talks for rooms full of them.</h2>
       </div>
-      <div class="offers">
-        {offers.map((o) => (
-          <div class="offer" id={o.id}>
-            <div class={`offer__mark ${o.mark}`} aria-hidden="true"></div>
-            <h3 class="h3">{o.title}</h3>
-            <p class="muted offer__body">{o.body}</p>
-            <a href={o.link} class="text-link">{o.cta} →</a>
-          </div>
-        ))}
+      <div class="grid-2">
+        <article class="card offer offer--primary">
+          <p class="eyebrow">Executive coaching</p>
+          <h3 class="h3">A confidential partnership for leaders facing bigger responsibilities, harder decisions and higher expectations.</h3>
+          <div class="card__foot"><a href="/coaching" class="btn btn--navy">Explore coaching</a></div>
+        </article>
+        <article class="card offer offer--primary">
+          <p class="eyebrow">Keynote speaking</p>
+          <h3 class="h3">Candid, engaging talks about leadership, culture, innovation and what it means to lead people today.</h3>
+          <div class="card__foot"><a href="/speaking" class="btn btn--navy">Explore keynotes</a></div>
+        </article>
       </div>
-    </div>
-  </section>
-
-  <!-- Talks -->
-  <section id="talks" class="section section--dark">
-    <div class="wrap talks">
-      <div class="talks__list">
-        <div class="section-head">
-          <p class="eyebrow">Signature talks</p>
-          <h2 class="h2">Talks that Move Rooms</h2>
-        </div>
-        <div>
-          {talks.map((t) => (
-            <div class="talk">
-              <h3 class="h3">{t.title}</h3>
-              <p class="muted">{t.body}</p>
-            </div>
-          ))}
-        </div>
-        <a href={contactHref('Speaking inquiry')} class="btn btn--spark" style="align-self: flex-start">Book Brian to speak</a>
-      </div>
-      <Photo src={photos.stage} alt="Brian Kuchcicki speaking on stage" shape="rect" class="talks__photo" />
-    </div>
-  </section>
-
-  <!-- On stage gallery -->
-  <section class="section section--white">
-    <div class="wrap stack-40">
-      <div class="section-head">
-        <p class="eyebrow">On stage</p>
-        <h2 class="h2">Keynotes, galas and awards nights</h2>
-      </div>
-      <div class="gallery">
-        {gallery.map((g, i) => (
-          <figure class:list={['gallery__item', { 'gallery__item--feature': i === 0 }]}>
-            <img src={g.src} alt={g.alt} loading="lazy" decoding="async" width="1600" height="1066" style={`object-position: ${g.pos}`} />
-          </figure>
-        ))}
+      <div class="grid-2">
+        <article class="card offer">
+          <p class="eyebrow">Professional event hosting</p>
+          <p>An experienced emcee who understands the audience, brings energy to the stage and helps make your event run smoothly.</p>
+          <div class="card__foot"><a href="/event-hosting" class="text-link">Explore event hosting →</a></div>
+        </article>
+        <article class="card offer">
+          <p class="eyebrow">Corporate workshops</p>
+          <p>Hands-on leadership development, team effectiveness and practical AI training.</p>
+          <div class="card__foot"><a href="/workshops" class="text-link">Explore workshops →</a></div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Audiences -->
+  <!-- 4. Leadership philosophy -->
+  <section class="section slate">
+    <div class="wrap wrap--narrow stack">
+      <p class="eyebrow">Leadership philosophy</p>
+      <h2 class="h1">Technology moves fast. People move companies.</h2>
+      <hr class="rule" />
+      <p class="lead">Technology changes how we work. It doesn’t remove our responsibility to make good decisions, build trust or hold ourselves accountable. I believe the best leaders use technology to strengthen their judgment and create the conditions for people to do better work.</p>
+      <p><a href="/about" class="text-link">More about my approach →</a></p>
+    </div>
+  </section>
+
+  <!-- 5. Meet Brian -->
   <section class="section">
-    <div class="wrap stack-40">
+    <div class="wrap split meet">
+      <div class="meet__photo photo">
+        <img src="/images/headshot-outdoors.jpg" alt="Brian Kuchcicki outdoors in a navy blazer" width="640" height="640" loading="lazy" />
+      </div>
+      <div class="stack">
+        <p class="eyebrow">Meet Brian</p>
+        <h2 class="h2">From the boardroom, the workplace and the stage.</h2>
+        <p class="lead">I’m Brian Kuchcicki, a senior People and Culture executive, leadership advisor and speaker. I’ve spent my career helping leaders make difficult decisions, build teams and lead through change. My perspective comes from the boardroom, the workplace and the stage. I believe technology can make us better at our work, but leadership still requires judgment, courage and an understanding of people.</p>
+        <p><a href="/about" class="text-link">Read my story →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Brian on stage -->
+  <section class="section dark">
+    <div class="wrap stack-lg">
       <div class="section-head">
-        <p class="eyebrow">Who I work with</p>
-        <h2 class="h2">Built for people who lead people</h2>
+        <p class="eyebrow">Brian on stage</p>
+        <h2 class="h2">Keynotes, galas and awards nights.</h2>
       </div>
-      <div class="audiences">
-        {audiences.map((a) => (
-          <div class="audience">
-            <h3 class="audience__title">{a.title}</h3>
-            <p class="muted">{a.body}</p>
-          </div>
-        ))}
-      </div>
+      <StageGallery />
     </div>
   </section>
 
-  <!-- Testimonial (hidden until a real quote is added above) -->
-  {testimonial && (
-    <section class="section section--white">
-      <figure class="wrap quote">
-        <div class="quote__dot" aria-hidden="true"></div>
-        <blockquote>“{testimonial.quote}”</blockquote>
-        <figcaption class="muted">{testimonial.name}, {testimonial.title}</figcaption>
-      </figure>
-    </section>
-  )}
+  <!-- 7 & 8. Testimonials and Insights are hidden until approved content exists. -->
 
-  <!-- About -->
-  <section id="about" class="section">
-    <div class="wrap about">
-      <div class="about__art">
-        <div class="dots-light about__dots" aria-hidden="true"></div>
-        <Photo src={photos.headshot} alt="Headshot of Brian Kuchcicki" shape="circle" tone="light" class="about__photo" />
-      </div>
-      <div class="about__copy">
-        <p class="eyebrow">About Brian</p>
-        <h2 class="h2">I've spent my career on the people side of business.</h2>
-        <p class="about__p">I'm SVP of People + Culture at a B2B SaaS company, where I lead the work that helps people do their best. I also build the AI tools my team uses every day, so I know what this technology can do for leaders, and where it still needs a human.</p>
-        <p class="about__p muted">On stage, I bring the same energy: honest, a little funny and always practical. You'll leave with ideas you can use on Monday.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact" class="section section--dark contact">
-    <div class="dots contact__dots" aria-hidden="true"></div>
-    <div class="contact__disc" aria-hidden="true"></div>
-    <div class="wrap contact__inner">
-      <p class="eyebrow">Let's talk</p>
-      <h2 class="contact__title">Let's get your leaders ready for what's next.</h2>
-      <p class="lead muted contact__sub">Tell me about your event, your team or where you want to grow. I'll reply within two business days.</p>
-      <div class="btn-row">
-        <a href={contactHref('Speaking inquiry')} class="btn btn--spark">Book Brian to speak</a>
-        <a href={contactHref('Discovery call')} class="btn btn--ghost-light">Book a discovery call</a>
-      </div>
-    </div>
-  </section>
+  <!-- 9. Final CTA -->
+  <FinalCta />
 </Base>
 
 <style>
-  .stack-48 { display: flex; flex-direction: column; gap: 48px; }
-  .stack-40 { display: flex; flex-direction: column; gap: 40px; }
-
-  /* Hero */
   .hero { overflow: hidden; }
-  .hero__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding-top: 88px; padding-bottom: 96px; }
-  .hero__copy { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
-  .hero__title { font-size: clamp(48px, 6vw, 80px); line-height: 1.02; font-weight: 800; letter-spacing: -0.03em; color: var(--paper); }
-  .hero__sub { max-width: 560px; font-size: 20px; line-height: 32px; }
-  .hero__copy .btn-row { margin-top: 8px; }
-  .hero__creds { font-size: 15px; line-height: 24px; color: var(--ink-muted-inverse); margin-top: 12px; }
-  /* The cutout sits on the bottom edge of the hero, over a spark disc and the dot grid. */
-  .hero__art { flex: 0 1 440px; position: relative; max-width: 100%; align-self: flex-end; margin: -32px auto -96px; }
-  .hero__dots { position: absolute; top: 0; right: -4%; width: 64%; height: 52%; }
-  .hero__disc { position: absolute; left: 6%; bottom: 14%; width: 88%; aspect-ratio: 1; border-radius: var(--radius-pill); background: var(--spark); }
+  .hero__inner { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 40px 56px; padding-top: 88px; }
+  .hero__copy { flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding-bottom: 96px; }
+  .hero__copy .eyebrow { line-height: 1.6; }
+  .hero__support { font-weight: 600; color: var(--champagne); }
+  .hero__art { flex: 0 1 420px; position: relative; max-width: 100%; margin: 0 auto; }
+  .hero__arch { position: absolute; left: 8%; right: 8%; top: 16%; bottom: 0; background: var(--slate); border-radius: 999px 999px 0 0; }
+  .hero__line { position: absolute; left: 3%; right: 13%; top: 11%; bottom: 0; border: 1.5px solid var(--champagne); border-bottom: 0; border-radius: 999px 999px 0 0; opacity: 0.7; }
   .hero__cutout { position: relative; display: block; width: 100%; height: auto; }
   @media (max-width: 640px) {
-    .hero__inner { padding-top: 56px; padding-bottom: 64px; gap: 40px; }
-    .hero__sub { font-size: 18px; line-height: 28px; }
-    .hero__art { flex-basis: 300px; width: 300px; margin: 0 auto -64px; }
+    .hero__inner { padding-top: 56px; }
+    .hero__copy { padding-bottom: 8px; }
+    .hero__art { flex-basis: 300px; width: 300px; }
   }
 
-  /* Idea */
-  .idea { display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start; }
-  .idea__head { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-  .idea__title { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; }
-  .idea__body { flex: 1.3 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
-  .idea__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 8px; }
-  .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 24px; }
-
-  /* Offers */
-  .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-  .offer { background: var(--paper); border-radius: var(--radius-md); padding: 28px 24px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 96px; }
-  .offer__body { flex: 1; font-size: 15px; line-height: 24px; }
-  .offer__mark { width: 40px; height: 40px; }
-  .disc { border-radius: var(--radius-pill); }
-  .square { border-radius: var(--radius-md); }
-  .spark { background: var(--spark); }
-  .midnight { background: var(--midnight); }
-  .navy { background: var(--navy); }
-  .volt { background: var(--volt); }
-
-  /* Talks */
-  .talks { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
-  .talks__list { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
-  .talks .h2 { color: var(--paper); }
-  .talk { padding: 20px 0; border-top: 1px solid var(--navy); display: flex; flex-direction: column; gap: 6px; }
-  .talk:last-child { border-bottom: 1px solid var(--navy); }
-  .talk .h3 { color: var(--paper); }
-  .talk p { font-size: 15px; line-height: 24px; }
-  .talks :global(.talks__photo) { flex: 1 1 420px; min-width: 0; aspect-ratio: 4 / 3; }
-
-  /* Gallery */
-  .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 220px; gap: 16px; }
-  .gallery__item { margin: 0; border-radius: var(--radius-md); overflow: hidden; background: var(--line); }
-  .gallery__item--feature { grid-column: span 2; grid-row: span 2; }
-  .gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-  .gallery__item:hover img { transform: scale(1.03); }
-  @media (max-width: 760px) {
-    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 160px; gap: 10px; }
-    .gallery__item--feature, .gallery__item:last-child { grid-column: span 2; }
-    .gallery__item--feature { grid-row: span 2; }
+  .cred { border-bottom: 1px solid var(--line); }
+  .cred__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0; }
+  .cred__item { padding: 36px 32px 36px 0; display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
+  .cred__item + .cred__item { padding-left: 32px; border-left: 1px solid var(--line); }
+  @media (max-width: 920px) {
+    .cred__item, .cred__item + .cred__item { padding: 24px 0; border-left: 0; }
+    .cred__item + .cred__item { border-top: 1px solid var(--line); }
   }
-  @media (prefers-reduced-motion: reduce) { .gallery__item img { transition: none; } }
 
-  /* Audiences */
-  .audiences { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px 28px; }
-  .audience { border-top: 3px solid var(--midnight); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
-  .audience__title { font-size: 20px; line-height: 28px; font-weight: 600; min-height: 56px; }
-  .audience p { font-size: 15px; line-height: 24px; }
-  @media (max-width: 520px) { .audience__title { min-height: 0; } }
+  .offer--primary { padding: 40px; gap: 18px; }
+  .offer--primary .h3 { font-size: clamp(22px, 2vw, 28px); }
 
-  /* Quote */
-  .quote { margin: 0 auto; max-width: 920px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
-  .quote__dot { width: 20px; height: 20px; border-radius: var(--radius-pill); background: var(--spark); }
-  .quote blockquote { margin: 0; font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; }
-
-  /* About */
-  .about { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
-  .about__art { flex: 1 1 340px; min-width: 0; position: relative; max-width: 380px; aspect-ratio: 1; margin: 0 auto; }
-  .about__dots { position: absolute; left: 0; bottom: 0; width: 60%; height: 60%; }
-  .about__art :global(.about__photo) { position: absolute; right: 0; top: 0; width: 86%; height: 86%; }
-  .about__copy { flex: 1.3 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
-  .about__p { font-size: 17px; line-height: 28px; }
-
-  /* Contact */
-  .contact { position: relative; overflow: hidden; padding: 104px 0; }
-  .contact__dots { position: absolute; right: 0; top: 0; width: 360px; height: 100%; }
-  .contact__disc { position: absolute; right: 140px; top: 50%; width: 160px; height: 160px; margin-top: -80px; border-radius: var(--radius-pill); background: var(--spark); }
-  .contact__inner { position: relative; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
-  .contact__title { max-width: 640px; font-size: clamp(34px, 4vw, 52px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; color: var(--paper); }
-  .contact__sub { max-width: 540px; }
-  .contact .btn-row { margin-top: 8px; }
-  @media (max-width: 900px) {
-    .contact__dots { width: 160px; opacity: 0.6; }
-    .contact__disc { width: 96px; height: 96px; right: 24px; top: 48px; margin-top: 0; }
-    .contact__title { max-width: calc(100% - 100px); }
-  }
+  .meet__photo { aspect-ratio: 1; max-width: 480px; flex: 0 1 420px; }
 </style>

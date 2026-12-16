@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { site } from '../site.js';
+---
+<Base
+  title="Contact | Brian Kuchcicki"
+  description="Start a confidential coaching conversation or inquire about keynotes, event hosting and workshops with Brian Kuchcicki."
+>
+  <section class="contact-hero">
+    <div class="wrap stack">
+      <p class="eyebrow">Work with Brian</p>
+      <h1 class="h1">Let’s talk.</h1>
+      <p class="lead">Choose the path that fits. Coaching conversations are confidential. Event inquiries cover keynotes, hosting and workshops.</p>
+      <div class="btn-row">
+        <a href="#coaching" class="btn btn--navy">Coaching inquiry</a>
+        <a href="#event" class="btn btn--ghost-dark">Speaking, hosting or workshop</a>
+      </div>
+      <p class="contact-error" data-error hidden role="alert">Your message didn’t go through. Please try again, or reach Brian on LinkedIn.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2 contact-forms">
+      <div class="stack">
+        <div class="stack contact-intro">
+          <p class="eyebrow">Executive coaching</p>
+          <p>Tell me where you are and what you want to accomplish. We’ll set up a complimentary 30-minute discovery call.</p>
+          {site.calendly && <p><a href={site.calendly} class="text-link">Or book the discovery call directly →</a></p>}
+        </div>
+        <InquiryForm kind="coaching" id="coaching" />
+      </div>
+      <div class="stack">
+        <div class="stack contact-intro">
+          <p class="eyebrow">Speaking, hosting &amp; workshops</p>
+          <p>Share the basics about your event or team. Every engagement is quoted individually.</p>
+        </div>
+        <InquiryForm kind="event" id="event" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  if (new URLSearchParams(location.search).has('error')) {
+    document.querySelector<HTMLElement>('[data-error]')?.removeAttribute('hidden');
+  }
+</script>
+
+<style>
+  .contact-hero { padding: 88px 0 24px; }
+  .contact-intro { gap: 8px; min-height: 96px; }
+  .contact-error { color: #a3261b; font-weight: 600; }
+  .contact-forms { align-items: start; }
+</style>

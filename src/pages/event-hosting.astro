@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import StageGallery from '../components/StageGallery.astro';
+
+const eventTypes = ['Awards ceremonies', 'Galas', 'Corporate conferences', 'Company summits', 'Panel discussions', 'Fireside chats'];
+const process = [
+  { step: 'Pre-event briefing', text: 'I learn your audience, goals, honorees and sensitivities before I write a word.' },
+  { step: 'Run-of-show coordination', text: 'I work with your team and production crew on timing, transitions and contingencies.' },
+  { step: 'On-stage facilitation', text: 'I keep the program moving, bring the energy and give important moments the attention they deserve.' },
+  { step: 'Follow-up', text: 'A short debrief on what worked, so your next event is even better.' },
+];
+const history = [
+  { event: 'Hotel Association of New York City (HANYC)', role: 'Emcee', when: 'Since 2014' },
+  { event: 'PanAm Gala', role: 'Emcee', when: '2026' },
+];
+---
+<Base
+  title="Professional Event Emcee | Brian Kuchcicki"
+  description="An experienced emcee for awards ceremonies, galas and corporate events, with a background in executive leadership, hospitality and theater. Host for HANYC since 2014."
+>
+  <PageHero tone="dark" eyebrow="Event hosting" title="Your event deserves more than someone reading a script." image="/images/awards-stage.jpg" imageAlt="Brian hosting an awards show on stage" imagePos="50% 45%">
+    <p>A great host understands the audience, reads the room and knows when to bring the energy and when to give a moment the attention it deserves. With a background in executive leadership, hospitality and theatrical performance, I bring professionalism, humor and personality to the stage. From industry awards and galas to corporate conferences and leadership summits, my role is to help your event run smoothly and make the audience feel part of it.</p>
+    <div class="btn-row"><a href="#event" class="btn btn--champagne">Inquire about event hosting</a></div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">Events I host</p>
+        <h2 class="h2">From awards nights to leadership summits.</h2>
+      </div>
+      <ul class="types">
+        {eventTypes.map((t) => <li>{t}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap stack-lg">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h2">Prepared, so it feels effortless.</h2>
+        <p class="muted">Services and fees are confirmed for each event.</p>
+      </div>
+      <ol class="flow">
+        {process.map((p, i) => (<li><span class="flow__num">0{i + 1}</span><h3 class="h4">{p.step}</h3><p class="muted">{p.text}</p></li>))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap stack-lg">
+      <div class="split">
+        <div class="section-head">
+          <p class="eyebrow">Event history</p>
+          <h2 class="h2">On the mic.</h2>
+        </div>
+        <dl class="history">
+          {history.map((h) => (
+            <div><dt class="h4">{h.event}</dt><dd class="muted">{h.role} · {h.when}</dd></div>
+          ))}
+        </dl>
+      </div>
+      <StageGallery />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">Inquire about hosting</p>
+        <h2 class="h2">Tell me about your event.</h2>
+        <p class="lead">Share the basics and I’ll follow up to talk through your program, audience and goals.</p>
+      </div>
+      <InquiryForm kind="event" service="hosting" id="event" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .types { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0 32px; }
+  .types li { padding: 16px 0; border-bottom: 1px solid var(--line); font-family: var(--font-serif); font-size: 22px; }
+  .flow { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 32px; }
+  .flow li { display: flex; flex-direction: column; gap: 8px; border-top: 1.5px solid var(--navy); padding-top: 20px; }
+  .flow__num { font-family: var(--font-serif); font-size: 28px; color: var(--champagne-ink); }
+  .history { display: flex; flex-direction: column; }
+  .history div { padding: 18px 0; border-bottom: 1px solid var(--line-dark); display: flex; flex-direction: column; gap: 4px; }
+  .history div:first-child { border-top: 1px solid var(--line-dark); }
+</style>

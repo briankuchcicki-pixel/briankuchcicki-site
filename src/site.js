@@ -1,18 +1,27 @@
-// One place for the details that appear across the site.
-// Update these and every page picks them up.
+// Public details used across the site. Nothing private belongs here: this file ships to the browser.
+// The inquiry inbox is set on the server only (Vercel env var INQUIRY_TO), never in this file.
 export const site = {
   name: 'Brian Kuchcicki',
-  tagline: 'Human leadership for the AI era.',
+  brand: 'The Modern Human Leader',
+  signature: 'Be the human in the room.',
+  title: 'Executive Coach · Senior People Executive · Keynote Speaker',
   description:
-    'Brian Kuchcicki is a keynote speaker, coach and emcee who helps leaders get faster with AI without losing the human part of leading.',
-  // Change to your custom domain once it is connected in Vercel.
+    'Brian Kuchcicki is an executive coach, senior People and Culture executive and keynote speaker who helps leaders make better decisions, build stronger teams and be the human in the room.',
+  // Change to the custom domain once it is connected in Vercel.
   url: 'https://briankuchcicki.vercel.app',
-  // TODO: set your real contact email. Every "Book" and "Contact" button uses it.
-  email: '',
-  // TODO: set your LinkedIn profile URL.
+  // TODO: paste the Calendly link for the 30-minute discovery call. Until then, coaching buttons go to the coaching form.
+  calendly: '',
+  // TODO: LinkedIn profile URL (shown in the footer when set).
   linkedin: '',
 };
 
-// Where the booking buttons send people. Falls back to the contact section until an email is set.
-export const contactHref = (subject) =>
-  site.email ? `mailto:${site.email}?subject=${encodeURIComponent(subject)}` : '/#contact';
+export const nav = [
+  { href: '/coaching', label: 'Coaching' },
+  { href: '/speaking', label: 'Speaking' },
+  { href: '/event-hosting', label: 'Event Hosting' },
+  { href: '/workshops', label: 'Workshops' },
+  { href: '/about', label: 'About' },
+];
+
+// Where "Schedule a discovery call" goes.
+export const discoveryHref = site.calendly || '/contact#coaching';

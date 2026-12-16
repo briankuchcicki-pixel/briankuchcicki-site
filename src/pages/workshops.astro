@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+
+const workshops = [
+  { title: 'Building Better Leaders', text: 'Feedback, delegation, accountability and leadership effectiveness.' },
+  { title: 'Building a High-Performing Culture', text: 'Values, trust, team behaviors and performance.' },
+  { title: 'Leading Through Change', text: 'Communication, organizational transformation and employee trust.' },
+  { title: 'AI for Business Leaders', text: 'Practical AI applications, judgment and responsible adoption.' },
+  { title: 'People Ops, Rewired', text: 'AI-enabled People workflows and effectiveness.' },
+  { title: 'Executive Team Effectiveness', text: 'Decision-making, collaboration and leadership alignment.' },
+];
+---
+<Base
+  title="Leadership & AI Workshops | Brian Kuchcicki"
+  description="Practical leadership, culture, change and AI workshops built around your team’s real challenges. Half-day, full-day or customized."
+>
+  <PageHero eyebrow="Corporate workshops" title="Practical leadership development for teams that need to work differently.">
+    <p>My workshops are built around the challenges your people face at work. We’ll agree what the group needs to learn and use practical exercises, discussion and real situations to help participants apply it.</p>
+    <div class="btn-row"><a href="#event" class="btn btn--navy">Discuss a workshop for your team</a></div>
+  </PageHero>
+
+  <section class="section white">
+    <div class="wrap stack-lg">
+      <div class="section-head">
+        <p class="eyebrow">Workshop topics</p>
+        <h2 class="h2">Built for your team, not pulled off a shelf.</h2>
+      </div>
+      <div class="grid-3">
+        {workshops.map((w) => (<div class="card"><h3 class="h3">{w.title}</h3><p class="muted">{w.text}</p></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">Formats</p>
+        <h2 class="h2">Half-day, full-day or customized.</h2>
+        <p class="lead">Every workshop starts with a conversation about your team and is scoped and quoted individually. A keynote plus workshop combination is available when scheduling allows.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Recent work</p>
+        <ul class="recent">
+          <li><strong>Hyatt Hotels</strong><span class="muted">Workshop and speaker</span></li>
+          <li><strong>Hilton Hotels</strong><span class="muted">Workshop design and delivery</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">Get started</p>
+        <h2 class="h2">Discuss a workshop for your team.</h2>
+        <p class="lead">Tell me about your group and what they need. I’ll follow up to scope the right format.</p>
+      </div>
+      <InquiryForm kind="event" service="workshop" id="event" heading="Tell me about your team" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .recent { list-style: none; padding: 0; display: flex; flex-direction: column; }
+  .recent li { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .recent li:last-child { border-bottom: 0; }
+</style>
