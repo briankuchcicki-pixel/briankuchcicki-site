@@ -9,10 +9,9 @@ export const site = {
     'Brian Kuchcicki is an executive coach, senior People and Culture executive and keynote speaker who helps leaders make better decisions, build stronger teams and be the human in the room.',
   // Change to the custom domain once it is connected in Vercel.
   url: 'https://briankuchcicki.vercel.app',
-  // TODO: paste the Calendly link for the 30-minute discovery call. Until then, coaching buttons go to the coaching form.
-  calendly: '',
-  // TODO: LinkedIn profile URL (shown in the footer when set).
-  linkedin: '',
+  // 30-minute discovery call. Coaching buttons open this; the coaching form stays available too.
+  calendly: 'https://calendly.com/brian-kuchcicki-6nc/30-minutes-intro-call',
+  linkedin: 'https://www.linkedin.com/in/brian-kuchcicki-24010a3a/',
 };
 
 export const nav = [
