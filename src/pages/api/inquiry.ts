@@ -46,7 +46,19 @@ function respond(request: Request, status: number, body: { ok: boolean; error?: 
   return new Response(null, { status: 303, headers: { location: to } });
 }
 
+function sameOrigin(request: Request): boolean {
+  const origin = request.headers.get('origin');
+  if (!origin) return true; // some privacy tools strip it; the honeypot and timing checks still apply
+  const host = request.headers.get('x-forwarded-host') || request.headers.get('host') || new URL(request.url).host;
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
 export const POST: APIRoute = async ({ request }) => {
+  if (!sameOrigin(request)) return new Response('Forbidden', { status: 403 });
   let form: FormData;
   try {
     form = await request.formData();
